@@ -6,10 +6,10 @@ export const skillCategories: SkillCategory[] = [
     icon: 'Cpu',
     description: 'Asosiy yo\'nalish: Yuqori samaradorlikka ega cross-platform mobil va desktop ilovalar',
     skills: [
-      { name: 'C# (.NET 9)', level: 'Asosiy Til', tags: ['OOP', 'Async/Await', 'LINQ', 'Clean Code'], highlight: true },
+      { name: 'C# (.NET 10)', level: 'Asosiy Til', tags: ['OOP', 'Async/Await', 'LINQ', 'Clean Code'], highlight: true },
       { name: '.NET MAUI', level: 'Ilg\'or', tags: ['Android Native', 'Desktop', 'XAML', 'Custom Handlers'], highlight: true },
       { name: 'Clean Architecture & MVVM', level: 'Ilg\'or', tags: ['Domain-Driven', 'Decoupled Layers', 'Toolkit.Mvvm'], highlight: true },
-      { name: 'SQLite (C# Native)', level: 'Ilg\'or', tags: ['sqlite-net-pcl', 'bundle_green', 'Local DB'], highlight: true }
+      { name: 'SQLite (C# Native)', level: 'Ilg\'or', tags: ['sqlite-net-pcl', 'e_sqlite3 3.53', 'Local DB'], highlight: true }
     ]
   },
   {
@@ -55,13 +55,13 @@ export const timelineMilestones: TimelineMilestone[] = [
     role: 'Software Development & Programming (C#)',
     institution: 'PDP University, Toshkent',
     description: 
-      'C# dasturlash tili, .NET 9 platformasi, .NET MAUI mobil tizimlari, Clean Architecture, ma\'lumotlar tuzilmalari, chuqur OOP va murakkab algoritmlarni o\'rganish va amaliy loyihalarda qo\'llash.',
+      'C# dasturlash tili, .NET 10 platformasi, .NET MAUI mobil tizimlari, Clean Architecture, ma\'lumotlar tuzilmalari, chuqur OOP va murakkab algoritmlarni o\'rganish va amaliy loyihalarda qo\'llash.',
     achievements: [
-      'DailyPlanner & Focus (C# .NET MAUI) to\'liq sanoat darajasidagi mobil ilovasini yaratish',
-      'Clean Architecture va MVVM andozalari asosida SQLite xotira qatlamini qurish',
-      'Android 13/14+ tizimlarida fon taymerlari va yuqori prioritetli bildirishnomalarni boshqarish'
+      'DailyPlanner (C# .NET 10 MAUI) rejalashtirish va fokus mobil ilovasini ishlab chiqish',
+      'MVVM va Repository andozalari asosida SQLite (WAL) xotira qatlamini qurish',
+      'Android 8–16 tizimlarida fon taymerlari, BootReceiver va eslatmalarni boshqarish'
     ],
-    badges: ['C# .NET 9', '.NET MAUI', 'Clean Architecture', 'MVVM', 'SQLite']
+    badges: ['C# .NET 10', '.NET MAUI', 'MVVM', 'SQLite']
   },
   {
     year: '2025 - 2026',

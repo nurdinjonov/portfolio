@@ -28,7 +28,7 @@ export const Projects: React.FC = () => {
 
     const link = document.createElement('a');
     link.href = '/DailyPlanner.apk';
-    link.download = 'DailyPlanner-v1.2.6-Signed.apk';
+    link.download = 'DailyPlanner-v2.0.0-Signed.apk';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -71,11 +71,11 @@ export const Projects: React.FC = () => {
                   DailyPlanner & Focus
                 </h3>
                 <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
-                  v1.2.6 Signed APK
+                  v2.0.0 Signed APK
                 </span>
               </div>
               <div className="text-xs sm:text-sm font-mono text-slate-400 mt-0.5">
-                C# .NET 9 • MAUI • Android & Cross-Platform
+                C# .NET 10 • MAUI • Android Offline
               </div>
             </div>
           </div>
@@ -153,14 +153,14 @@ export const Projects: React.FC = () => {
               <div className="p-3.5 rounded-2xl border border-white/5 bg-slate-950/60 flex items-start gap-3">
                 <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                 <span className="text-slate-300 font-sans text-xs sm:text-sm">
-                  <strong className="text-white font-semibold">Takrorlanish & Bildirishnomalar:</strong> Har dushanba, haftalik yoki kunlik takrorlanishlar hamda Android 14+ fon signallari.
+                  <strong className="text-white font-semibold">Takrorlanish & BootReceiver:</strong> Har kunlik/haftalik rejalar hamda qurilma qayta yoqilganda ham tiklanadigan Android 8–16 eslatmalari.
                 </span>
               </div>
 
               <div className="p-3.5 rounded-2xl border border-white/5 bg-slate-950/60 flex items-start gap-3">
                 <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
                 <span className="text-slate-300 font-sans text-xs sm:text-sm">
-                  <strong className="text-white font-semibold">Pomodoro & GitHub Heatmap:</strong> 25 daqiqalik fokus sessiyalari va so'nggi 35 kunlik faollik matritsasi.
+                  <strong className="text-white font-semibold">Pomodoro & Tahlil Grafiklari:</strong> 25 daqiqalik fokus taymeri, 7 kunlik dinamika grafiklari va 35 kunlik faollik matritsasi.
                 </span>
               </div>
             </div>
@@ -194,7 +194,7 @@ export const Projects: React.FC = () => {
               </button>
 
               <a
-                href="https://github.com/nurdinjonov"
+                href="https://github.com/nurdinjonov/dailyPlanner"
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => soundFX.playClick(800, 0.03)}

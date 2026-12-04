@@ -4,43 +4,42 @@ export const projects: Project[] = [
   {
     id: 'daily-planner',
     title: 'DailyPlanner & Focus',
-    tagline: 'C# .NET MAUI texnologiyasida yaratilgan shaxsiy rejalashtirish va fokus ilovasi',
+    tagline: 'C# .NET 10 MAUI texnologiyasida yaratilgan kundalik rejalashtirish va fokus ilovasi',
     category: 'Mobil Ilova',
-    version: 'v1.2.6 Signed Release',
+    version: 'v2.0.0 Signed Release',
     status: 'Production',
     description: 
-      'Clean Architecture va MVVM andozalari asosida qurilgan, SQLite bilan avtonom ishlovchi, rejalarni to\'liq tahrirlash (Edit), 61 kunlik interaktiv kalendar slayderi, 6 ta asosiy bo\'lim, streak odatlar, fon rejimida ovozli eslatmalar, Pomodoro taymeri va tabiiy matnni (NLP) tahlil qiluvchi mobil yordamchi.',
+      'MVVM va Repository arxitekturasida qurilgan, SQLite (WAL) bilan oflayn ishlovchi mobil ilova: qayta ishlangan Tahlil grafiklari, 35 kunlik heatmap matritsasi, 42 katakli oylik taqvim, takroriy vazifalar, BootReceiver orqali tiklanadigan eslatmalar, Pomodoro fokus taymeri va tabiiy matn tahlilchisi (NLP).',
     keyFeatures: [
-      'Rejalarni to\'liq tahrirlash (Edit ✏️) va xavfsiz boshqarish',
-      'Takroriy rejalarni faqat bitta kun yoki kelgusi barchasi uchun alohida o\'zgartirish/o\'chirish (RFC 5545 standarti)',
-      '61 kunlik silliq gorizontal kalendar slayderi va bugungi sanaga avto-markazlanish',
-      '6 ta to\'g\'ridan-to\'g\'ri bo\'limli qulay pastki navigatsiya paneli',
-      'Aniq vaqtdagi ovozli va tebranishli eslatmalar (RTC_WAKEUP Exact Alarms)',
-      'Odatlar zanjiri (Streaks), 7 kunlik haftalik vizual tracker va jami kunlar hisobi',
-      'Google Calendar oylik interaktiv to\'ri (42 kunlik jadval va rangli vazifa nuqtalari)',
-      'Natural Language Parser (Regex orqali "Ertaga 16:30 da C# darsi #PDP !yuqori" matnidan parametrlarni avtomatik ajratish)',
-      'Pomodoro Focus Timer (25/5/15 daqiqalik chuqur diqqat va tanaffus rejimlari)',
-      'GitHub-Style Productivity Heatmap (So\'nggi 35 kunlik faollik matritsasi)',
-      'Vektor kiber-reticle ilova logotipi va optimallashtirilgan UI/UX dizayn'
+      'Zamonaviy Border UI, qorong\'i/yorug\' rejim va Plus Jakarta Sans + JetBrains Mono shriftlari',
+      'Rejalarni to\'liq tahrirlash va takroriy jadval istisnolari (RFC 5545 uslubida)',
+      '61 kunlik gorizontal sana slayderi va 42 katakli Dushanbadan boshlanuvchi oylik taqvim',
+      'Tahlil bo\'limi: GraphicsView xalqasimon progress, 7 kunlik ustunli grafik va yo\'nalishlar reytingi',
+      '35 kunlik Du–Ya faollik heatmap matritsasi va kunlik tafsilotlar',
+      'Android 8–16 uchun aniq/ekonom eslatmalar (Exact Alarm fallback & BootReceiver)',
+      'Odatlar zanjiri (Streaks), 7 kunlik haftalik jadval va rekordlar tarixi',
+      'Pomodoro fokus taymeri (UTC taymer mexanizmi va 25/5/15 rejimlar)',
+      'Natural Input Parser v2 ("Ertaga 16:30 da C# darsi #c# !yuqori") va JSON/Markdown eksport',
+      'Kengaytirilgan vektor SVG ilova logotipi va tez almashtiriladigan 6 ta bo\'lim'
     ],
     techStack: [
-      'C# 12',
-      '.NET 9 MAUI',
+      'C# 13',
+      '.NET 10 MAUI',
       'CommunityToolkit.Mvvm',
-      'SQLite (bundle_green)',
-      'Clean Architecture',
-      'Android Alarms & Notifications',
+      'SQLite (e_sqlite3 3.53)',
+      'Microsoft.Maui.Graphics',
+      'Android Alarms & BootReceiver',
       'ILLink AOT'
     ],
     apkFileName: 'DailyPlanner.apk',
-    apkSize: '31.57 MB',
+    apkSize: '32.74 MB',
     githubUrl: 'https://github.com/nurdinjonov/dailyPlanner',
     featured: true,
     metrics: [
-      { label: 'Hajmi (AOT)', value: '31.5 MB' },
-      { label: 'Ma\'lumotlar Bazasi', value: 'SQLite Offline' },
-      { label: 'SDK Framework', value: '.NET 9.0' },
-      { label: 'Android Versiya', value: 'Android 8.0 - 15' }
+      { label: 'Hajmi (AOT)', value: '32.74 MB' },
+      { label: 'Ma\'lumotlar Bazasi', value: 'SQLite WAL' },
+      { label: 'SDK Framework', value: '.NET 10.0' },
+      { label: 'Android Versiya', value: 'Android 8.0 - 16' }
     ],
     screens: [
       {
@@ -66,10 +65,10 @@ export const projects: Project[] = [
       },
       {
         id: 'stats',
-        title: 'Odatlar & GitHub Heatmap',
-        badge: 'Activity Heatmap Matrix',
-        description: '35 kunlik umumiy intizom va unumdorlik faolligi xaritasi.',
-        highlights: ['Duolingo streak olovi', '4 xil yashil zumrad intensivligi', 'Unumdorlik foizi tahlili']
+        title: 'Tahlil & 35-Kunlik Heatmap',
+        badge: 'Analytics & Activity Matrix',
+        description: '7 kunlik grafik, yo\'nalishlar tahlili va 35 kunlik intizom xaritasi.',
+        highlights: ['Haftalik ustunli grafik', 'Yo\'nalishlar reytingi', 'Unumdorlik foizi tahlili']
       }
     ]
   }
