@@ -6,37 +6,37 @@ export const projects: Project[] = [
     title: 'DailyPlanner & Focus',
     tagline: 'C# .NET 10 MAUI texnologiyasida yaratilgan kundalik rejalashtirish va fokus ilovasi',
     category: 'Mobil Ilova',
-    version: 'v2.0.0 Signed Release',
+    version: 'v2.1.0 Signed Release',
     status: 'Production',
     description: 
-      'MVVM va Repository arxitekturasida qurilgan, SQLite (WAL) bilan oflayn ishlovchi mobil ilova: qayta ishlangan Tahlil grafiklari, 35 kunlik heatmap matritsasi, 42 katakli oylik taqvim, takroriy vazifalar, BootReceiver orqali tiklanadigan eslatmalar, Pomodoro fokus taymeri va tabiiy matn tahlilchisi (NLP).',
+      'MVVM va Repository arxitekturasida qurilgan, SQLite (WAL) bilan oflayn ishlovchi mobil ilova: Full AOT + R8 + XAML SourceGen optimizatsiyasi, nativ Android AlarmManager (SetAlarmClock) eslatma dvigateli, 42 katakli tezkor oylik taqvim, Tahlil grafiklari, 35 kunlik heatmap va Pomodoro fokus taymeri.',
     keyFeatures: [
-      'Zamonaviy Border UI, qorong\'i/yorug\' rejim va Plus Jakarta Sans + JetBrains Mono shriftlari',
-      'Rejalarni to\'liq tahrirlash va takroriy jadval istisnolari (RFC 5545 uslubida)',
-      '61 kunlik gorizontal sana slayderi va 42 katakli Dushanbadan boshlanuvchi oylik taqvim',
+      'Full AOT + R8 + XAML SourceGen va subset Lucide shrift ikonkalari bilan tezkor oflayn ishlash',
+      'Nativ Android AlarmManager (SetAlarmClock + BroadcastReceiver + BootReceiver) orqali ishonchli eslatmalar',
+      'Rejalarni to\'liq tahrirlash va takroriy jadval istisnolari (rolling reminder zanjiri bilan)',
+      '61 kunlik gorizontal sana slayderi va qayta ishlatiluvchi 42 katakli oylik taqvim',
       'Tahlil bo\'limi: GraphicsView xalqasimon progress, 7 kunlik ustunli grafik va yo\'nalishlar reytingi',
       '35 kunlik Du–Ya faollik heatmap matritsasi va kunlik tafsilotlar',
-      'Android 8–16 uchun aniq/ekonom eslatmalar (Exact Alarm fallback & BootReceiver)',
       'Odatlar zanjiri (Streaks), 7 kunlik haftalik jadval va rekordlar tarixi',
-      'Pomodoro fokus taymeri (UTC taymer mexanizmi va 25/5/15 rejimlar)',
-      'Natural Input Parser v2 ("Ertaga 16:30 da C# darsi #c# !yuqori") va JSON/Markdown eksport',
-      'Kengaytirilgan vektor SVG ilova logotipi va tez almashtiriladigan 6 ta bo\'lim'
+      'Pomodoro fokus taymeri (fon alarmi, UTC qayta tiklash va 25/5/15 rejimlar)',
+      'Natural Input Parser ("Ertaga soat 16.30 da C# darsi #c# !yuqori") va JSON/Markdown eksport',
+      'Profil bo\'limida 10 soniyalik fon eslatma testi va tizim holati diagnostikasi'
     ],
     techStack: [
-      'C# 13',
+      'C# 14',
       '.NET 10 MAUI',
       'CommunityToolkit.Mvvm',
-      'SQLite (e_sqlite3 3.53)',
+      'SQLite (WAL + user_version)',
       'Microsoft.Maui.Graphics',
-      'Android Alarms & BootReceiver',
-      'ILLink AOT'
+      'Native Android AlarmManager',
+      'Full AOT + R8 + SourceGen'
     ],
     apkFileName: 'DailyPlanner.apk',
-    apkSize: '32.74 MB',
+    apkSize: '40.63 MB',
     githubUrl: 'https://github.com/nurdinjonov/dailyPlanner',
     featured: true,
     metrics: [
-      { label: 'Hajmi (AOT)', value: '32.74 MB' },
+      { label: 'Hajmi (Full AOT)', value: '40.63 MB' },
       { label: 'Ma\'lumotlar Bazasi', value: 'SQLite WAL' },
       { label: 'SDK Framework', value: '.NET 10.0' },
       { label: 'Android Versiya', value: 'Android 8.0 - 16' }
