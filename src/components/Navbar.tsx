@@ -1,125 +1,230 @@
-import React, { useState } from 'react';
-import { Volume2, VolumeX, Menu, X } from 'lucide-react';
-import { soundFX } from '../utils/audio';
-import { useApp } from '../context/AppContext';
-import type { Language } from '../data/translations';
+import { useState, useEffect, useRef, type MouseEvent } from 'react'
+import {
+  ArrowUpRight,
+  ChevronDown,
+  Globe,
+  Menu,
+  X,
+  Check,
+  House,
+  Layers3,
+  CodeXml,
+  UserRound,
+  Send,
+} from 'lucide-react'
+import { languages, type Language } from '../data/translations'
+import { paths } from '../data/site'
+import { useApp } from '../context/language'
+import { Brand } from './Shared'
+import { Terminal } from './Terminal'
 
-export const Navbar: React.FC = () => {
-  const { lang, setLang, t } = useApp();
-  const [soundEnabled, setSoundEnabled] = useState(true);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+const dockItems = [
+  ['home', House],
+  ['projects', Layers3],
+  ['skills', CodeXml],
+  ['about', UserRound],
+  ['contact', Send],
+] as const
 
-  const toggleSound = () => {
-    soundFX.enabled = !soundEnabled;
-    setSoundEnabled(!soundEnabled);
-    if (!soundEnabled) {
-      soundFX.playClick(900, 0.05);
+export function Navbar() {
+  const { t, lang, setLang } = useApp()
+  const [open, setOpen] = useState<'language' | 'menu' | null>(null)
+  const [active, setActive] = useState('')
+  const [compact, setCompact] = useState(false)
+  const [hideDock, setHideDock] = useState(false)
+  const dock = useRef<HTMLElement>(null)
+  const ref = useRef<HTMLElement>(null)
+  const progress = useRef<HTMLDivElement>(null)
+  const taps = useRef<number[]>([])
+  const [terminal, setTerminal] = useState(false)
+  function tapLogo(event: MouseEvent<HTMLAnchorElement>) {
+    const now = performance.now()
+    taps.current = [...taps.current.filter((time) => now - time < 1400), now]
+    if (taps.current.length >= 3) {
+      event.preventDefault()
+      taps.current = []
+      setTerminal(true)
     }
-  };
-
-  const handleNavClick = () => {
-    soundFX.playClick(700, 0.03);
-    setMobileMenuOpen(false);
-  };
-
-  const handleLangChange = (l: Language) => {
-    soundFX.playClick(850, 0.03);
-    setLang(l);
-  };
-
+  }
+  const languageButton = useRef<HTMLButtonElement>(null)
+  const menuButton = useRef<HTMLButtonElement>(null)
+  const items = ['projects', 'skills', 'about'] as const
+  useEffect(() => {
+    const sections = [...document.querySelectorAll('main section[id]')]
+    const mobile = matchMedia('(max-width: 900px)')
+    const protectedAreas = document.querySelectorAll<HTMLElement>(
+      '.project-actions, .more, .gallery-caption, .tech-list > div > div, .tech-use, .invitation .actions, footer > *',
+    )
+    let lastY = scrollY
+    let idle = 0
+    let frame = 0
+    function overlapsActions() {
+      const nav = dock.current
+      if (!nav || !mobile.matches) return false
+      // offsetTop excludes the slide-out animation, so the hit area stays stable when hidden.
+      const top = nav.offsetTop - 10
+      const bottom = nav.offsetTop + nav.offsetHeight + 10
+      for (const area of protectedAreas) {
+        if (area.hidden) continue
+        const rect = area.getBoundingClientRect()
+        if (rect.bottom > top && rect.top < bottom) return true
+      }
+      return false
+    }
+    function update() {
+      frame = 0
+      if (mobile.matches) {
+        const down = scrollY > lastY + 1
+        const focused = dock.current?.matches(':focus-visible, :has(:focus-visible)')
+        clearTimeout(idle)
+        setHideDock(!focused && (down || overlapsActions()))
+        if (down) idle = window.setTimeout(() => setHideDock(overlapsActions()), 350)
+      } else {
+        setHideDock(false)
+      }
+      lastY = scrollY
+      const range = document.documentElement.scrollHeight - innerHeight
+      const fraction = range > 0 ? Math.max(0, Math.min(1, scrollY / range)) : 0
+      if (progress.current) progress.current.style.transform = 'scaleX(' + fraction + ')'
+      setCompact(window.scrollY > 36)
+      const current = sections.filter((s) => s.getBoundingClientRect().top <= innerHeight * 0.35).at(-1)
+      setActive(scrollY >= range - 4 ? 'contact' : (current?.id ?? ''))
+    }
+    function onScroll() {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    const observer = new ResizeObserver(onScroll)
+    observer.observe(document.body)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      observer.disconnect()
+      clearTimeout(idle)
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [lang])
+  useEffect(() => {
+    if (!open) return
+    function outside(e: Event) {
+      if (!ref.current?.contains(e.target as Node)) setOpen(null)
+    }
+    function escape(e: KeyboardEvent) {
+      if (e.key !== 'Escape') return
+      setOpen(null)
+      ;(open === 'language' ? languageButton : menuButton).current?.focus()
+    }
+    document.addEventListener('pointerdown', outside)
+    document.addEventListener('focusin', outside)
+    document.addEventListener('keydown', escape)
+    return () => {
+      document.removeEventListener('pointerdown', outside)
+      document.removeEventListener('focusin', outside)
+      document.removeEventListener('keydown', escape)
+    }
+  }, [open])
+  const navLinks = items.map((id) => (
+    <a key={id} aria-current={id === active ? 'location' : undefined} href={'#' + id}>
+      {t[id]}
+    </a>
+  ))
+  const contact = (
+    <a href="#contact" className="nav-contact">
+      {t.contact}
+      <ArrowUpRight size={16} />
+    </a>
+  )
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-8 py-4 backdrop-blur-xl border-b border-white/5 bg-slate-950/80">
-      <div className="max-w-6xl mx-auto flex items-center justify-between">
-        
-        {/* Brand: > nurdinjonov _ */}
-        <a 
-          href="#home" 
-          onClick={handleNavClick}
-          className="flex items-center gap-1.5 group font-mono text-base sm:text-lg font-bold tracking-tight text-white"
-        >
-          <span className="text-emerald-400 font-extrabold">&gt;</span>
-          <span className="group-hover:text-emerald-400 transition-colors">nurdinjonov</span>
-          <span className="animate-pulse text-emerald-400 font-extrabold">_</span>
-        </a>
-
-        {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-7 text-xs font-mono text-slate-400">
-          <a href="#about" onClick={handleNavClick} className="hover:text-emerald-400 transition-colors">
-            {t.nav.about}
-          </a>
-          <a href="#about" onClick={handleNavClick} className="hover:text-emerald-400 transition-colors">
-            {t.nav.roadmap}
-          </a>
-          <a href="#skills" onClick={handleNavClick} className="hover:text-emerald-400 transition-colors">
-            {t.nav.skills}
-          </a>
-          <a href="#projects" onClick={handleNavClick} className="hover:text-emerald-400 transition-colors">
-            {t.nav.projects}
-          </a>
-          <a href="#contact" onClick={handleNavClick} className="hover:text-emerald-400 transition-colors">
-            {t.nav.contact}
-          </a>
-        </nav>
-
-        {/* Right Action Elements: Languages (UZ / EN / RU) + Sound */}
-        <div className="flex items-center gap-3 text-xs font-mono">
-          
-          {/* Language Switcher */}
-          <div className="flex items-center gap-1 px-2 py-1 rounded-xl border border-white/10 bg-slate-900/80 shadow-inner">
-            {(['uz', 'en', 'ru'] as Language[]).map((l) => (
+    <>
+      <a className="skip" href="#main">
+        {t.skip}
+      </a>
+      <header
+        className={'site-header ' + (compact || open ? 'compact' : '')}
+        ref={ref}
+        onClick={(e) => {
+          if ((e.target as Element).closest('a')) setOpen(null)
+        }}
+      >
+        <div className="wrap header-row">
+          <Brand onClick={tapLogo} />
+          <nav className="desktop-nav">{navLinks}</nav>
+          <div className="nav-actions">
+            <div className="lang">
               <button
-                key={l}
-                onClick={() => handleLangChange(l)}
-                className={`px-2 py-0.5 rounded-lg transition-all text-xs uppercase cursor-pointer ${
-                  lang === l
-                    ? 'text-emerald-400 font-bold bg-emerald-950/80 border border-emerald-500/30 shadow-xs'
-                    : 'text-slate-400 hover:text-white'
-                }`}
+                className="language"
+                ref={languageButton}
+                aria-label={t.lang + ' · ' + lang.toUpperCase()}
+                aria-expanded={open === 'language'}
+                onClick={() => setOpen(open === 'language' ? null : 'language')}
               >
-                {l}
+                <Globe size={16} />
+                {lang.toUpperCase()}
+                <ChevronDown size={14} />
               </button>
-            ))}
+              {open === 'language' && (
+                <div className="popover">
+                  {(Object.keys(languages) as Language[]).map((l) => (
+                    <a
+                      key={l}
+                      href={paths[l]}
+                      lang={l}
+                      hrefLang={l}
+                      aria-current={l === lang ? 'page' : undefined}
+                      onClick={(event) => {
+                        if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return
+                        event.preventDefault()
+                        setLang(l)
+                        setOpen(null)
+                        languageButton.current?.focus()
+                      }}
+                    >
+                      {languages[l]}
+                      {l === lang && <Check size={16} />}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+            {contact}
+            <button
+              className="hamburger icon-button"
+              aria-label={t.menu}
+              aria-expanded={open === 'menu'}
+              ref={menuButton}
+              onClick={() => setOpen(open === 'menu' ? null : 'menu')}
+            >
+              {open === 'menu' ? <X /> : <Menu />}
+            </button>
           </div>
-
-          {/* Sound Toggle */}
-          <button
-            onClick={toggleSound}
-            title={soundEnabled ? "Ovozlarni o'chirish" : "Ovozlarni yoqish"}
-            className="w-8 h-8 rounded-xl border border-white/10 bg-slate-900/80 flex items-center justify-center text-slate-400 hover:text-white transition-colors cursor-pointer"
-          >
-            {soundEnabled ? <Volume2 className="w-4 h-4 text-emerald-400" /> : <VolumeX className="w-4 h-4 text-slate-500" />}
-          </button>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden w-8 h-8 rounded-xl border border-white/10 bg-slate-900/80 flex items-center justify-center text-slate-300"
-          >
-            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-          </button>
+          <nav aria-label={t.menu} className="mobile-nav popover" inert={open !== 'menu'}>
+            {navLinks}
+            {contact}
+          </nav>
         </div>
-      </div>
-
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="md:hidden mt-3 p-5 rounded-2xl border border-white/10 bg-slate-950/95 shadow-2xl flex flex-col gap-3.5 font-mono text-sm text-slate-200">
-          <a href="#about" onClick={handleNavClick} className="p-2.5 rounded-xl hover:bg-slate-900">
-            # {t.nav.about}
+        <div className="reading-progress" ref={progress} aria-hidden="true" />
+      </header>
+      <nav
+        ref={dock}
+        className="dock"
+        aria-label={t.menu}
+        inert={!!open || !active || active === 'home' || hideDock}
+      >
+        {dockItems.map(([id, Icon]) => (
+          <a
+            key={id}
+            href={'#' + id}
+            aria-label={t[id]}
+            aria-current={id === active ? 'location' : undefined}
+          >
+            <Icon size={19} />
+            {id === active && <span>{t[id]}</span>}
           </a>
-          <a href="#about" onClick={handleNavClick} className="p-2.5 rounded-xl hover:bg-slate-900">
-            # {t.nav.roadmap}
-          </a>
-          <a href="#skills" onClick={handleNavClick} className="p-2.5 rounded-xl hover:bg-slate-900">
-            # {t.nav.skills}
-          </a>
-          <a href="#projects" onClick={handleNavClick} className="p-2.5 rounded-xl hover:bg-slate-900">
-            # {t.nav.projects}
-          </a>
-          <a href="#contact" onClick={handleNavClick} className="p-2.5 rounded-xl hover:bg-slate-900">
-            # {t.nav.contact}
-          </a>
-        </div>
-      )}
-    </header>
-  );
-};
+        ))}
+      </nav>
+      {terminal && <Terminal close={() => setTerminal(false)} />}
+    </>
+  )
+}

@@ -1,10 +1,16 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
+import '@fontsource-variable/geist'
+import '@fontsource-variable/jetbrains-mono'
 import './index.css'
-import App from './App.tsx'
+import App from './App'
+import { languageAt } from './data/site'
 
-createRoot(document.getElementById('root')!).render(
+const root = document.getElementById('root')!
+const app = (
   <StrictMode>
-    <App />
-  </StrictMode>,
+    <App initialLanguage={languageAt(location.pathname)} />
+  </StrictMode>
 )
+if (root.hasChildNodes()) hydrateRoot(root, app)
+else createRoot(root).render(app)

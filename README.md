@@ -1,78 +1,42 @@
-# ⚡ Xojiakbar Nurdinjonov — 3D Cyber Portfolio
+# Xojiakbar Nurdinjonov — portfolio
 
-> **Developer CLI & 3D Spatial Dark** estetikasi asosidagi zamonaviy, interaktiv 3D WebGL dasturchi portfeli.  
-> **Muallif:** Xojiakbar Nurdinjonov — PDP Universiteti 2-kurs Software Development & Programming (C#) muhandisi.
+C# va .NET dasturchisining uch tilli shaxsiy sayti. React, TypeScript va Vite asosida ishlaydi. Geist va JetBrains Mono shriftlari sayt bilan birga yuklanadi.
 
----
+## Mahalliy ishga tushirish
 
-## 🌟 Asosiy Xususiyatlar (Key Features)
+Node.js 24 va npm bilan loyiha papkasida quyidagi buyruqlarni bajaring.
 
-1. **🌌 Grand 3D Cyber Core & Wave Grid (Three.js WebGL):**
-   - 3.6 radiusli geodezik kvant yadrosi, ichki zumrad kristal va konsentrik neon orbital halqalar.
-   - 2,500 ta nuqtadan iborat dinamik sinus to'lqinlari bo'ylab tebranuvchi kiber okean maydoni.
-   - Sichqoncha parallaksi va bosilganda gravitatsion to'lqin effekti.
-   - 2,600+ yulduzlar galaktikasi.
-
-2. **📱 3D Smartphone Simulator (DailyPlanner & Focus):**
-   - 360° erkin aylanuvchi 3D smartfon modeli va interaktiv ekranlar (*Rejalar*, *Oylik Taqvim*, *Pomodoro*, *Heatmap*).
-   - **DailyPlanner.apk (v1.2.1 Signed • 31.57 MB)** to'g'ridan-to'g'ri yuklab olish va audio/konfetti qaytishi.
-   - Clean Architecture va MVVM qatlamlari diagrammasi modali.
-
-3. **📊 Ko'nikmalar Daraja Chiziqlari (Proficiency Bars):**
-   - C# (.NET 9) 95%, SQLite 92%, .NET MAUI 94%, Tailwind CSS 95%, REST API 90% va boshqa texnologiyalar uchun dinamik neon daraja chiziqlari.
-
-4. **🧭 Xronologik Rivojlanish Xaritasi (Roadmap):**
-   - 01-qadam (2024–2025): Frontend Asoslari & Amaliyot.
-   - ⬇️ Neon yo'naltiruvchi strelkalar.
-   - 02-qadam (2025–2026): PDP 1-kurs Foundation (Fullstack tizimlar).
-   - ⬇️ Neon yo'naltiruvchi strelkalar.
-   - 03-qadam (2026–2027): PDP 2-kurs C# Yo'nalishi (🟢 Hozirgi Bosqich).
-
-5. **🌐 Ko'p Tillilik (i18n):**
-   - 3 ta to'liq til: O'zbekcha (`UZ`), Inglizcha (`EN`), Ruscha (`RU`).
-
-6. **🎧 Taktil Web Audio Sintizatori:**
-   - Web Audio API orqali sintez qilingan yumshoq mikro-klik va muvaffaqiyat tovushlari.
-
----
-
-## 🛠 Texnologik Stek
-
-- **Freymvork:** React 19 + TypeScript + Vite
-- **3D WebGL:** Three.js
-- **Stil & UI:** Tailwind CSS v4 + Pure Cyber Dark Tokens (`#030712`)
-- **Ikonkalar:** Lucide React
-- **Mikro-interaksiyalar:** Canvas Confetti, Web Audio API
-
----
-
-## 🚀 Ishga Tushirish (Local Setup)
-
-```bash
-# Repozitoriyani klonlash
-git clone https://github.com/nurdinjonov/portfolio.git
-cd portfolio
-
-# Paketlarni o'rnatish
-npm install
-
-# Dev serverni yoqish
+```sh
+npm ci
 npm run dev
-
-# Ishlab chiqarishga tayyorlash (Production build)
-npm run build
 ```
 
----
+## Tekshirish va yig‘ish
 
-## 📬 Bog'lanish
+```sh
+npm test
+npm run lint
+npm run build
+npm run test:site
+npm run preview
+```
 
-- **Telegram:** [@nurdinjonov](https://t.me/nurdinjonov)
-- **Instagram:** [@nurdinjonov_](https://instagram.com/nurdinjonov_)
-- **LinkedIn:** [in/nurdinjonov](https://www.linkedin.com/in/nurdinjonov)
-- **Email:** `xnurdinjonov@gmail.com`
+Saytning tayyor fayllari `dist/` papkasida. Sayt domenning asosiy yo‘lidan xizmat qiladi. Hosting `/DailyPlanner.apk` faylini Android paketi sifatida qaytarishi kerak.
 
----
+## Qidiruv va havola ko‘rinishi
 
-## 📄 Litsenziya
+Vite saytni yig‘ganda o‘zbekcha `/`, inglizcha `/en/` va ruscha `/ru/` uchun React komponentlaridan tayyor HTML hosil qiladi. Server har bir manzildagi o‘z `index.html` faylini qaytarishi kerak. Interaktiv demo brauzerda ishga tushadi.
+
+`src/data/site.ts` sahifa tavsiflari, asosiy manzil va strukturali ma’lumotlarni saqlaydi. Havola banneri `public/portfolio-preview.png` faylida, o‘lchami 1200 × 630. Domen kelajakda o‘zgarsa, `public/robots.txt` manzilini ham moslang. Sayt xaritasi yig‘ish vaqtida hosil qilinadi. `npm run test:site` tayyor HTML, mahalliy fayllar, rasmlar va sayt xaritasini internetga ulanmasdan tekshiradi.
+
+## DailyPlanner
+
+- Bosh sahifadagi interaktiv namuna brauzerda ishlaydi. Misol uchun `Ertaga soat 16.30 da C# darsi #PDP !yuqori` deb yozing. Sanani, vaqtni, tegni va ustuvorlikni ajratish uchun cheklangan qoidalar `src/utils/planner.ts` faylida.
+- Rejalar va taymer sahifa ochiq turganida ishlaydi. Namuna qurilmaga signal o‘rnatmaydi. Faqat til tanlovi brauzerda saqlanadi.
+- Android ilovasining uchta asl skrinshoti va ikonkasini `public/dailyplanner/` papkasidan topasiz.
+- APK yangilanganda `public/DailyPlanner.apk` bilan birga `src/data/projects.ts` ichidagi versiya va fayl hajmini ham yangilang. QR-kod nashr qilingan domenning APK manzilini oladi. Lokal sinovda telefon uchun `https://nurdinjonov.uz/DailyPlanner.apk` ishlatiladi.
+- Kontent `src/data/translations.ts`, texnologiyalar `src/data/skills.ts` va havolalar `src/data/projects.ts` orqali boshqariladi.
+
+[DailyPlanner kodi](https://github.com/nurdinjonov/dailyPlanner) · [Portfolio](https://nurdinjonov.uz)
+
 MIT License © 2026 Xojiakbar Nurdinjonov

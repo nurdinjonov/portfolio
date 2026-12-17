@@ -1,48 +1,73 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
-import { translations } from '../data/translations';
-import type { Language, Translations } from '../data/translations';
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
+import { translations, type Language } from '../data/translations'
+import { languageAt, metadata, paths } from '../data/site'
+import { LanguageContext } from './language'
 
-interface AppContextType {
-  lang: Language;
-  setLang: (lang: Language) => void;
-  t: Translations;
+const subscribe = () => () => {}
+function updateHead(lang: Language) {
+  const { title, url, meta, og, data } = metadata(lang)
+  document.documentElement.lang = lang
+  document.title = title
+  document.querySelector('link[rel="canonical"]')?.setAttribute('href', url)
+  for (const [key, value] of Object.entries({ ...meta, ...og })) {
+    document
+      .querySelector('meta[' + (key.startsWith('og:') ? 'property' : 'name') + '="' + key + '"]')
+      ?.setAttribute('content', value)
+  }
+  const schema = document.getElementById('profile-schema')
+  if (schema) schema.textContent = JSON.stringify(data)
 }
 
-const AppContext = createContext<AppContextType | undefined>(undefined);
-
-export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // Language State
-  const [lang, setLangState] = useState<Language>(() => {
-    const saved = localStorage.getItem('portfolio_lang');
-    if (saved === 'uz' || saved === 'en' || saved === 'ru') return saved;
-    return 'uz';
-  });
-
-  const setLang = (newLang: Language) => {
-    setLangState(newLang);
-    localStorage.setItem('portfolio_lang', newLang);
-  };
-
-  // Permanently lock document to dark mode
-  useEffect(() => {
-    const root = document.documentElement;
-    root.classList.add('dark');
-    root.classList.remove('light');
-  }, []);
-
-  const value = {
-    lang,
-    setLang,
-    t: translations[lang],
-  };
-
-  return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
-};
-
-export const useApp = (): AppContextType => {
-  const context = useContext(AppContext);
-  if (!context) {
-    throw new Error('useApp must be used within an AppProvider');
+export function AppProvider({
+  initialLanguage,
+  children,
+}: {
+  initialLanguage: Language
+  children: ReactNode
+}) {
+  const ready = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  )
+  const [selected, choose] = useState<Language>(() => {
+    if (typeof window !== 'undefined' && location.pathname === '/') {
+      try {
+        const saved = localStorage.getItem('portfolio_lang')
+        if (saved === 'en' || saved === 'ru') return saved
+      } catch {
+        /* The page also works without storage. */
+      }
+    }
+    return initialLanguage
+  })
+  const lang = ready ? selected : initialLanguage
+  function setLang(next: Language) {
+    if (next !== lang) history.pushState(null, '', paths[next] + location.search + location.hash)
+    choose(next)
+    try {
+      localStorage.setItem('portfolio_lang', next)
+    } catch {
+      /* Storage is optional. */
+    }
   }
-  return context;
-};
+  useEffect(() => {
+    function restore() {
+      choose(languageAt(location.pathname))
+    }
+    window.addEventListener('popstate', restore)
+    return () => window.removeEventListener('popstate', restore)
+  }, [])
+  useEffect(() => {
+    if (!ready) return
+    if (location.pathname === '/' && lang !== 'uz') {
+      history.replaceState(null, '', paths[lang] + location.search + location.hash)
+    }
+    updateHead(lang)
+  }, [lang, ready])
+  return (
+    <LanguageContext.Provider value={{ lang, setLang, t: translations[lang], ready }}>
+      {children}
+    </LanguageContext.Provider>
+  )
+}
