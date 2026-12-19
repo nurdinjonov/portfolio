@@ -28,11 +28,11 @@ const uz = {
   qrText: 'Android telefoningiz kamerasi bilan QR-kodni skanerlang.',
   architecture: 'Qanday ishlaydi?',
   projectDesc:
-    'Kunlik rejalar, odatlar va diqqatni jamlash uchun Android ilovasi. Bir jumlada vazifa qo‘shing, vaqtini belgilang va natijangizni kuzating. Hammasi internetsiz ishlaydi.',
+    'Rejalaringizni bir jumlada yozing, kundalik odatlarni kuzating va Pomodoro bilan diqqatni jamlang. Android ilovasi internetsiz ishlaydi.',
   highlights: [
     'O‘zbekcha matndan sana va vaqtni ajratadi',
-    'Telefon qayta yoqilganda eslatmalarni tiklaydi',
-    'Pomodoro taymeri va 35 kunlik faollik xaritasi',
+    'Bosh ekrandagi widgetdan rejalarni boshqarish',
+    'Oylik taqvim va odatlar bo‘yicha statistika',
   ],
   archTitle: 'DailyPlanner arxitekturasi',
   layers: [
@@ -119,11 +119,11 @@ const en: typeof uz = {
   qrText: 'Scan this QR code with your Android phone’s camera.',
   architecture: 'How it works',
   projectDesc:
-    'An offline Android planner for daily tasks, habits and focus sessions. Turn a sentence into a scheduled task and track your progress over time.',
+    'Schedule tasks in a sentence, track daily habits and stay focused with a Pomodoro timer. The Android app works offline.',
   highlights: [
     'Extracts dates and times from Uzbek text',
-    'Restores reminders after a restart',
-    'Pomodoro timer and a 35-day activity map',
+    'Manage tasks from a home screen widget',
+    'Monthly calendar and habit statistics',
   ],
   archTitle: 'DailyPlanner architecture',
   layers: [
@@ -209,11 +209,11 @@ const ru: typeof uz = {
   qrText: 'Отсканируйте QR-код камерой телефона на Android.',
   architecture: 'Как это работает',
   projectDesc:
-    'Планировщик задач, привычек и сеансов фокуса для Android. Добавляйте задачи одной фразой и отслеживайте прогресс без интернета.',
+    'Планируйте дела одной фразой, отслеживайте привычки и сохраняйте концентрацию с таймером Pomodoro. Приложение для Android работает без интернета.',
   highlights: [
     'Распознаёт дату и время в тексте на узбекском',
-    'Восстанавливает напоминания после перезагрузки',
-    'Таймер Pomodoro и карта активности за 35 дней',
+    'Управление задачами через виджет на главном экране',
+    'Календарь на месяц и статистика привычек',
   ],
   archTitle: 'Архитектура DailyPlanner',
   layers: [

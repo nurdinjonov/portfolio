@@ -1,7 +1,8 @@
 export const planner = {
   name: 'DailyPlanner & Focus',
-  version: '2.1.0',
-  bytes: 42606203,
+  version: '3.0.1',
+  bytes: 45315193,
+  sha256: '6f53f6232c72e9125c4454d82af6edba9d5468dda1c99ef4aede8a2151087d89',
   apk: '/DailyPlanner.apk',
   repo: 'https://github.com/nurdinjonov/dailyPlanner',
   images: ['tasks', 'stats', 'profile'],

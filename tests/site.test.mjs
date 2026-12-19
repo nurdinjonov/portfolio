@@ -1,11 +1,19 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync, existsSync } from 'node:fs'
+import { readFileSync, existsSync, statSync } from 'node:fs'
+import { createHash } from 'node:crypto'
+import { planner } from '../src/data/projects.ts'
 import { resolve } from 'node:path'
 import { site, paths, locales, metadata, cover, languageAt } from '../src/data/site.ts'
 
 const dist = resolve(import.meta.dirname, '../dist')
 const read = (path) => readFileSync(resolve(dist, path), 'utf8')
+test('the published APK matches the signed download and advertised size', () => {
+  const path = resolve(dist, planner.apk.slice(1))
+  assert.equal(statSync(path).size, planner.bytes)
+  const digest = createHash('sha256').update(readFileSync(path)).digest('hex')
+  assert.equal(digest, planner.sha256)
+})
 for (const lang of locales) {
   test(lang + ' HTML is readable before JS and has matching search and sharing metadata', () => {
     const html = read(paths[lang].slice(1) + 'index.html')
@@ -32,6 +40,11 @@ for (const lang of locales) {
       html.match(/<script id="profile-schema" type="application\/ld\+json">(.+?)<\/script>/)[1],
     )['@graph']
     const profile = graph.find((item) => item['@type'] === 'ProfilePage')
+    const app = graph.find((item) => item['@type'] === 'SoftwareApplication')
+    assert.equal(app.softwareVersion, planner.version)
+    assert.equal(app.downloadUrl, site + planner.apk)
+    assert.ok(html.includes('download="DailyPlanner-v' + planner.version + '.apk"'))
+    assert.ok(html.includes((planner.bytes / 1048576).toFixed(2)))
     assert.equal(profile.url, url)
     assert.equal(graph.find((item) => item['@id'] === profile.mainEntity['@id'])['@type'], 'Person')
     for (const [, path] of html.matchAll(/(?:src|href)="\/(?!\/)([^"#?]+)/g)) {
