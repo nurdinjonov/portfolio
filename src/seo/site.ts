@@ -93,7 +93,7 @@ export function metadata(lang: Language, project = false) {
         url: site + projectPaths[lang],
         featureList: t.highlights,
         isAccessibleForFree: true,
-        offers: { '@type': 'Offer', price: 0, url: site + projectPaths[lang] },
+        offers: { '@type': 'Offer', price: 0, priceCurrency: 'UZS', url: site + projectPaths[lang] },
         downloadUrl: apkUrl,
         screenshot: planner.images.map((image) => site + screenshotBase(image) + '.jpg'),
       },

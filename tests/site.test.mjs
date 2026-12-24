@@ -262,6 +262,8 @@ for (const lang of locales) {
     assert.equal(app.operatingSystem, 'Android')
     assert.equal(app.downloadUrl, apkUrl)
     assert.equal(app.offers.price, 0)
+    assert.equal(app.offers.priceCurrency, 'UZS')
+    assert.equal(app.isAccessibleForFree, true)
     assert.deepEqual(crumbs.itemListElement.map((item) => [item.position, item.item, item.name]), [
       [1, site + paths[lang], translations[lang].home],
       [2, url, planner.name],
