@@ -5,11 +5,18 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "images": "node --experimental-strip-types scripts/images.mjs",
     "build": "tsc -b && vite build",
-    "lint": "oxlint src tests vite.config.ts",
+    "lint": "oxlint src tests scripts vite.config.ts playwright.config.mjs",
     "preview": "vite preview",
+    "verify:apk": "node --experimental-strip-types scripts/release.mjs",
+    "release:activate": "node --experimental-strip-types scripts/release.mjs --activate",
     "test": "node --experimental-strip-types --test tests/planner.test.mjs",
-    "test:site": "node --experimental-strip-types --test tests/site.test.mjs"
+    "test:site": "node --experimental-strip-types --test tests/site.test.mjs tests/security.test.mjs",
+    "check:files": "node --experimental-strip-types scripts/check-files.mjs",
+    "test:budget": "node --test tests/budget.test.mjs",
+    "test:e2e": "playwright test --project=chromium --project=firefox --project=webkit",
+    "test:e2e:local": "playwright test"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.1",
@@ -21,12 +28,15 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.1",
     "@types/node": "^24.19.2",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
+    "axe-core": "4.14.1",
     "oxlint": "^1.88.0",
+    "sharp": "^0.35.6",
     "typescript": "~6.0.3",
-    "vite": "^8.3.4"
+    "vite": "^8.3.7"
   }
 }

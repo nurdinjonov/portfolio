@@ -3,6 +3,12 @@ node_modules
 .pnp
 .pnp.js
 
+# Android packages belong in DailyPlanner releases
+*.[aA][pP][kK]
+*.aab
+*.apks
+*.idsig
+
 # Production build outputs
 dist
 dist-ssr
@@ -11,15 +17,37 @@ dist-ssr
 # Environment variables & Secrets (CRITICAL SECURITY)
 .env
 .env.*
-!.env.example
 *.pem
 *.key
 *.cert
 *.crt
 *.p12
 *.pfx
+*.jks
+*.keystore
+*.pk8
+*.p8
+*.mobileprovision
+*.der
+*.kdbx
+*.keychain
+*.keychain-db
+*.credentials.json
+service-account*.json
+google-services.json
+local.properties
+keystore.properties
+.npmrc
+.netrc
+.vercel/
+*.env
+*.env.*
+!.env.example
+secret.*
 secrets.*
 credentials.*
+id_dsa*
+id_ecdsa*
 id_rsa*
 id_ed25519*
 
@@ -48,3 +76,8 @@ lerna-debug.log*
 # OS artifacts
 Thumbs.db
 [Dd]esktop.ini
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/

@@ -7,11 +7,41 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
     />
     <meta name="theme-color" content="#08090f" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2" />
     <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <!-- Localized title, canonical, Open Graph, Twitter Card and JSON-LD -->
     <!--portfolio-head-->
+    <script>
+      // Give the live demo a chance to mount before fetching a temporary preview.
+      // A slow or failed JS bundle still gets the full preview. No-JS browsers see it immediately.
+      const page = document.documentElement
+      page.classList.add('demo-pending')
+      setTimeout(() => page.classList.remove('demo-pending'), 450)
+      if ('IntersectionObserver' in window) {
+        page.classList.add('defer-media')
+        // Fail open if the main script is unavailable.
+        setTimeout(() => {
+          if (!page.hasAttribute('data-media-observer')) page.classList.remove('defer-media')
+        }, 3000)
+      }
+      const ua = navigator.userAgent
+      if (navigator.hardwareConcurrency > 0 && navigator.hardwareConcurrency <= 4) {
+        document.documentElement.classList.add('light-motion')
+      }
+      const ios = /iPad|iPhone|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)
+      document.documentElement.dataset.platform = ios ? 'ios' : /Android/i.test(ua) ? 'android' : 'desktop'
+    </script>
+    <noscript>
+      <style>
+        .tech:disabled { cursor: default }
+        @media (max-width: 600px) {
+          .project-actions { grid-template-columns: minmax(0, 1fr) 46px }
+        }
+      </style>
+    </noscript>
   </head>
   <body>
     <div id="root"></div>

@@ -1,6 +1,6 @@
 import { useEffect, useState, useSyncExternalStore, type ReactNode } from 'react'
-import { translations, type Language } from '../data/translations'
-import { languageAt, metadata, paths } from '../data/site'
+import { translations, type Language } from '../locales/index'
+import { languageAt, metadata, paths } from '../seo/site'
 import { LanguageContext } from './language'
 
 const subscribe = () => () => {}
@@ -30,26 +30,12 @@ export function AppProvider({
     () => true,
     () => false,
   )
-  const [selected, choose] = useState<Language>(() => {
-    if (typeof window !== 'undefined' && location.pathname === '/') {
-      try {
-        const saved = localStorage.getItem('portfolio_lang')
-        if (saved === 'en' || saved === 'ru') return saved
-      } catch {
-        /* The page also works without storage. */
-      }
-    }
-    return initialLanguage
-  })
-  const lang = ready ? selected : initialLanguage
+  // A direct link (including /) always selects its own language.
+  const [lang, choose] = useState(initialLanguage)
   function setLang(next: Language) {
-    if (next !== lang) history.pushState(null, '', paths[next] + location.search + location.hash)
+    if (next === lang) return
+    history.pushState(null, '', paths[next] + location.search + location.hash)
     choose(next)
-    try {
-      localStorage.setItem('portfolio_lang', next)
-    } catch {
-      /* Storage is optional. */
-    }
   }
   useEffect(() => {
     function restore() {
@@ -60,9 +46,6 @@ export function AppProvider({
   }, [])
   useEffect(() => {
     if (!ready) return
-    if (location.pathname === '/' && lang !== 'uz') {
-      history.replaceState(null, '', paths[lang] + location.search + location.hash)
-    }
     updateHead(lang)
   }, [lang, ready])
   return (

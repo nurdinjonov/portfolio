@@ -1,16 +1,48 @@
 import { useEffect } from 'react'
-import type { Language } from './data/translations'
+import type { Language } from './locales/index'
 import { AppProvider } from './context/AppContext'
-import { MagneticDots } from './components/MagneticDots'
-import { Navbar } from './components/Navbar'
-import { Hero } from './components/Hero'
-import { Projects } from './components/Projects'
-import { Skills } from './components/Skills'
-import { About } from './components/About'
-import { Contact } from './components/Contact'
-import { Footer } from './components/Footer'
+import { MagneticDots } from './components/layout/MagneticDots'
+import { Navbar } from './components/layout/Navbar'
+import { Hero } from './sections/Hero'
+import { projects } from './data/projects'
+import { Projects } from './sections/Projects'
+import { Skills } from './sections/Skills'
+import { About } from './sections/About'
+import { Contact } from './sections/Contact'
+import { Footer } from './components/layout/Footer'
 
 export default function App({ initialLanguage }: { initialLanguage: Language }) {
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return
+    const root = document.documentElement
+    root.setAttribute('data-media-observer', '')
+    const images = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        entry.target.classList.add('media-ready')
+        images.unobserve(entry.target)
+      }
+    }, { rootMargin: '500px' })
+    document.querySelectorAll('.deck, .tech-list').forEach((element) => images.observe(element))
+    const hero = document.getElementById('home')!
+    const pause = (visible: boolean) => hero.classList.toggle('motion-paused', !visible || document.hidden)
+    let visible = true
+    const change = () => pause(visible)
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry) return
+      visible = entry.isIntersecting
+      change()
+    })
+    observer.observe(hero)
+    document.addEventListener('visibilitychange', change)
+    return () => {
+      images.disconnect()
+      root.removeAttribute('data-media-observer')
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', change)
+      hero.classList.remove('motion-paused')
+    }
+  }, [])
   useEffect(() => {
     // Handle direct links even when JavaScript mounts after the initial fragment navigation.
     const id = location.hash.slice(1)
@@ -44,9 +76,9 @@ export default function App({ initialLanguage }: { initialLanguage: Language }) 
     <AppProvider initialLanguage={initialLanguage}>
       <MagneticDots />
       <Navbar />
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <Hero />
-        <Projects />
+        <Projects projects={projects} />
         <Skills />
         <About />
         <Contact />

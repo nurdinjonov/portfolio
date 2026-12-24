@@ -1,0 +1,93 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/download/dailyplanner/",
+      "destination": "https://github.com/nurdinjonov/portfolio/raw/5e0fb0ceabfa4bd6940ad11644e48764c98f8d7e/public/DailyPlanner.apk",
+      "permanent": false
+    },
+    {
+      "source": "/download/dailyplanner",
+      "destination": "https://github.com/nurdinjonov/portfolio/raw/5e0fb0ceabfa4bd6940ad11644e48764c98f8d7e/public/DailyPlanner.apk",
+      "permanent": false
+    },
+    {
+      "source": "/DailyPlanner.apk",
+      "destination": "https://github.com/nurdinjonov/portfolio/raw/5e0fb0ceabfa4bd6940ad11644e48764c98f8d7e/public/DailyPlanner.apk",
+      "permanent": false
+    },
+    {
+      "source": "/download/dailyplanner/v3.0.3/",
+      "destination": "https://github.com/nurdinjonov/portfolio/raw/5e0fb0ceabfa4bd6940ad11644e48764c98f8d7e/public/DailyPlanner.apk",
+      "permanent": false
+    },
+    {
+      "source": "/download/dailyplanner/v3.0.3",
+      "destination": "https://github.com/nurdinjonov/portfolio/raw/5e0fb0ceabfa4bd6940ad11644e48764c98f8d7e/public/DailyPlanner.apk",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'; script-src 'self' 'sha256-Cn+xQwIXw8/OWyizYeItCEmIyMKCEnjgtyKHckIoI30='; script-src-attr 'none'; style-src 'self' 'sha256-XX0VJk1wgR3VDV/aqofoFSRgjLrK7d/EbqNG9fTf20c=' 'sha256-k+S0SwI5Z+cjzj68J+FaE7Kpg8XmR94GZzlLNeLYHs4='; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src 'self'"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), display-capture=()"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/dailyplanner/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/portfolio-preview.png",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600, must-revalidate"
+        }
+      ]
+    }
+  ]
+}

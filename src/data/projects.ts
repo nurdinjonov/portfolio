@@ -1,18 +1,48 @@
+import type { Language } from '../locales/index.ts'
+import release from './release.json' with { type: 'json' }
+import { links } from './profile.ts'
+
+const shortName = 'DailyPlanner'
+export const screens = [
+  { index: 0, key: 'tasks' },
+  { index: 1, key: 'stats' },
+  { index: 2, key: 'profile' },
+] as const
+export type ScreenIndex = (typeof screens)[number]['index']
+
+const assetPath = '/dailyplanner/'
+export function screenshotBase(key: (typeof screens)[number]['key']) {
+  return assetPath + key
+}
+export function apkFileName(version: string) {
+  return shortName + '-v' + version + '.apk'
+}
+
 export const planner = {
-  name: 'DailyPlanner & Focus',
-  version: '3.0.3',
-  bytes: 45335673,
-  sha256: 'e21bba312f3132f28c78d0ca271fa74b0890674dd19d7a64c5463ae59ef72e38',
-  apk: '/DailyPlanner.apk',
-  repo: 'https://github.com/nurdinjonov/dailyPlanner',
-  images: ['tasks', 'stats', 'profile'],
+  id: 'dailyplanner',
+  kind: 'dailyplanner' as const,
+  icon: assetPath + 'icon.svg',
+  fileSizeMiB: (release.bytes / 1024 ** 2).toFixed(2),
+  shortName,
+  name: shortName + ' & Focus',
+  ...release,
+  apk: '/download/dailyplanner/',
+  repo: links.github + '/dailyPlanner',
+  widths: [320, 480, 640, 960],
+  images: screens.map((screen) => screen.key),
+  layers: ['.NET MAUI · XAML · MVVM', 'C# · NaturalInputParser', 'SQLite WAL · AlarmManager'],
   tech: ['C#', '.NET 10 MAUI', 'SQLite', 'MVVM'],
 }
-export const links = {
-  github: 'https://github.com/nurdinjonov',
-  telegram: 'https://t.me/nurdinjonov',
-  linkedin: 'https://www.linkedin.com/in/nurdinjonov',
-  instagram: 'https://instagram.com/nurdinjonov_',
-  email: 'xnurdinjonov@gmail.com',
+
+export interface LinkedProject {
+  kind: 'link'
+  id: string
+  name: string
+  url: string
+  description: Record<Language, string>
+  tech: readonly string[]
+  repo?: string
 }
-export const portfolioRepo = links.github + '/portfolio'
+
+export type Project = typeof planner | LinkedProject
+export const projects: readonly Project[] = [planner]

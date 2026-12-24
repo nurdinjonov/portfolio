@@ -1,15 +1,17 @@
 import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
-import '@fontsource-variable/geist'
-import '@fontsource-variable/jetbrains-mono'
 import './index.css'
 import App from './App'
-import { languageAt } from './data/site'
+import { languageAt } from './seo/site'
+import { RenderBoundary } from './components/common/Shared'
+import { Recovery } from './components/common/Recovery'
 
 const root = document.getElementById('root')!
 const app = (
   <StrictMode>
-    <App initialLanguage={languageAt(location.pathname)} />
+    <RenderBoundary fallback={<Recovery />}>
+      <App initialLanguage={languageAt(location.pathname)} />
+    </RenderBoundary>
   </StrictMode>
 )
 if (root.hasChildNodes()) hydrateRoot(root, app)

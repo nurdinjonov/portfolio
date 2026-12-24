@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react'
-import { translations, type Language, type Translations } from '../data/translations'
+import { translations, type Language, type Translations } from '../locales/index'
 
 export const LanguageContext = createContext<{
   ready: boolean
