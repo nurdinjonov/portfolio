@@ -21,6 +21,8 @@
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.1",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
     "devicon": "^2.18.0",
     "lucide-react": "^1.61.0",
     "qrcode.react": "^4.2.0",

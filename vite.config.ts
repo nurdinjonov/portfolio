@@ -1,3 +1,4 @@
+import { activityPaths } from './src/data/activity.ts'
 import { build, defineConfig, type Connect, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { mkdtemp, mkdir, readFile, writeFile, rm } from 'node:fs/promises'
@@ -198,6 +199,10 @@ function portfolioPages(): Plugin {
       }
     },
     generateBundle() {
+      // One static CDN route per action, with no server function or user payload.
+      for (const url of Object.values(activityPaths)) {
+        this.emitFile({ type: 'asset', fileName: url.slice(1), source: 'ok' })
+      }
       for (const [fileName, source] of Object.entries(crawlFiles())) {
         this.emitFile({ type: 'asset', fileName, source })
       }

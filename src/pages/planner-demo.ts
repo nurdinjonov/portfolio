@@ -1,3 +1,4 @@
+import '../monitoring'
 import { dateKey, dayLabel, localDate, parseTask, shift } from '../features/dailyplanner/utils/planner'
 
 const panel = document.querySelector<HTMLElement>('.parser-panel')

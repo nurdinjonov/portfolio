@@ -2,14 +2,8 @@ import { author, links } from '../data/profile.ts'
 import { planner, screenshotBase } from '../data/projects.ts'
 import { translations, type Language } from '../locales/index.ts'
 
-export const site = 'https://www.nurdinjonov.uz'
-export const paths = { uz: '/', en: '/en/', ru: '/ru/' } as const
-export const locales = Object.keys(paths) as Language[]
-export const projectPaths = { uz: '/projects/dailyplanner/', en: '/en/projects/dailyplanner/', ru: '/ru/projects/dailyplanner/' } as const
-export const routes = [paths, projectPaths].flatMap((urls) =>
-  locales.map((lang) => ({ lang, urls, path: urls[lang], project: urls === projectPaths })),
-)
-export type Route = (typeof routes)[number]
+import { site, paths, projectPaths, locales, routeAt } from './routes.ts'
+export { site, paths, projectPaths, locales, routeAt, routes, type Route } from './routes.ts'
 export { author }
 export const russianName = 'Хожиакбар Нурдинжонов'
 export const cover = site + '/portfolio-preview.png'
@@ -18,11 +12,6 @@ export const apkUrl = site + planner.apk
 
 export function authorName(lang: Language) {
   return lang === 'ru' ? russianName : author
-}
-
-export function routeAt(path: string) {
-  const normalized = path.replace(/\/index\.html$/, '/')
-  return routes.find((r) => r.path === normalized || r.path === normalized + '/')
 }
 
 export function languageAt(path: string): Language {
